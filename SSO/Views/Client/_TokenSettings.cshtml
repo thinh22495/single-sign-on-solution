@@ -1,0 +1,53 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@model Client
+
+<form id="form-token">
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="IdentityTokenLifetime">Identity token lifetime (seconds)</label>
+        <div class="col-9">
+            <input type="number" class="form-control" id="IdentityTokenLifetime" name="IdentityTokenLifetime" value="@Model.IdentityTokenLifetime" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="AccessTokenLifetime">Access token lifetime (seconds)</label>
+        <div class="col-9">
+            <input type="number" class="form-control" id="AccessTokenLifetime" name="AccessTokenLifetime" value="@Model.AccessTokenLifetime" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="AuthorizationCodeLifetime">Authorization lifetime (seconds)</label>
+        <div class="col-9">
+            <input type="number" class="form-control" id="AuthorizationCodeLifetime" name="AuthorizationCodeLifetime" value="@Model.AuthorizationCodeLifetime" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="ConsentLifetime">Consent lifetime (seconds)</label>
+        <div class="col-9">
+            <input type="number" class="form-control" id="ConsentLifetime" name="ConsentLifetime" value="@Model.ConsentLifetime" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="UserSsoLifetime">SSO lifetime (seconds)</label>
+        <div class="col-9">
+            <input type="number" class="form-control" id="UserSsoLifetime" name="UserSsoLifetime" value="@Model.UserSsoLifetime" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="FrontChannelLogoutUri">Front channel logout uri</label>
+        <div class="col-9">
+            <input type="text" class="form-control" id="FrontChannelLogoutUri" name="FrontChannelLogoutUri" value="@Model.FrontChannelLogoutUri" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="PairWiseSubjectSalt">Pairwise subject salt</label>
+        <div class="col-9">
+            <input type="text" class="form-control" id="PairWiseSubjectSalt" name="PairWiseSubjectSalt" value="@Model.PairWiseSubjectSalt" />
+        </div>
+    </div>
+</form>
+<div class="row form-group">
+    <div class="col-12">
+        <button class="btn btn-sm btn-outline-info" onclick="saveToken()">Save</button>
+    </div>
+</div>
+<script src="~/scripts/views/client/token-settings.js"></script>

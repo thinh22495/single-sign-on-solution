@@ -1,0 +1,62 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@model Client
+
+<form id="form-details">
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="Enabled">Enabled</label>
+        <div class="col-9">
+            <div class="custom-control custom-switch mt-2">
+                <input type="checkbox" class="custom-control-input" id="Enabled" name="Enabled" @(Model.Enabled ? "checked" : "")>
+                <label class="custom-control-label" for="Enabled"></label>
+            </div>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client ID</label>
+        <div class="col-9">
+            <input disabled type="text" class="form-control" value="@Model.ClientId" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client Name</label>
+        <div class="col-9">
+            <input type="text" class="form-control" id="ClientName" name="ClientName" value="@Model.ClientName" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client URL</label>
+        <div class="col-9">
+            <input type="text" class="form-control" placeholder="" id="ClientUri" name="ClientUri" value="@Model.ClientUri" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="Description">Description</label>
+        <div class="col-9">
+            <textarea rows="4" class="form-control" id="Description" name="Description">@Model.Description</textarea>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="RequireConsent">Require Consent</label>
+        <div class="col-9">
+            <div class="custom-control custom-switch mt-2">
+                <input type="checkbox" class="custom-control-input" id="RequireConsent" name="RequireConsent" @(Model.RequireConsent ? "checked" : "")>
+                <label class="custom-control-label" for="RequireConsent"></label>
+            </div>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="AllowRememberConsent">Remember Consent</label>
+        <div class="col-9">
+            <div class="custom-control custom-switch mt-2">
+                <input type="checkbox" class="custom-control-input" id="AllowRememberConsent" name="AllowRememberConsent" @(Model.AllowRememberConsent ? "checked" : "")>
+                <label class="custom-control-label" for="AllowRememberConsent"></label>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="row form-group">
+    <div class="col-9">
+        <button class="btn btn-sm btn-outline-primary" onclick="saveDetails()">Save</button>
+    </div>
+</div>
+<script src="~/scripts/views/client/form-details.js?v=@(DateTime.Now.Ticks)"></script>

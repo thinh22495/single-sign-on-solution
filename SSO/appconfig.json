@@ -1,0 +1,15 @@
+﻿{
+  "ClientConfigModel": [
+    {
+      "Enabled": true,
+      "ClientId": "a5d7d73a-8bbf-4cf1-a806-a59c4dad7f14", //Guid
+      "RedirectUris": [ "http://localhost:21402/signin-oidc" ],
+      "PostLogoutRedirectUris": [ "http://localhost:21402/" ],
+      "FrontChannelLogoutUri": "http://localhost:21402/signout-oidc" ,
+      "ClientSecrets": "b6020146-57c2-40f6-ae24-d2755c19fe96", //Guid
+      "ClientName": "WebApp1",
+      "AllowOfflineAccess": true,
+      "Scopes": [ "WebApp" ]
+    }
+  ]
+}

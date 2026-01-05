@@ -1,0 +1,35 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@model List<ClientPostLogoutRedirectUri>
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th class="text-center">URL</th>
+                <th class="text-center">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count > 0)
+            {
+                foreach (ClientPostLogoutRedirectUri item in Model)
+                {
+                    <tr data-id="@item.Id">
+                        <td class="url-cell">@item.PostLogoutRedirectUri</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-warning btn-edit-logout">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger btn-delete-logout">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td class="text-center" colspan="2">Not data found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script src="~/scripts/views/client/list-logout-urls.js?v=@(DateTime.Now.Ticks)"></script>

@@ -1,0 +1,60 @@
+﻿<nav class="mb-3">
+    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+        <a class="nav-item nav-link active" id="nav-details-tab" data-toggle="tab" href="#nav-details" role="tab" aria-controls="nav-details" aria-selected="true">Details</a>
+        <a class="nav-item nav-link" id="nav-url-tab" data-toggle="tab" href="#nav-url" role="tab" aria-controls="nav-url" aria-selected="false">Application URLs</a>
+        <a class="nav-item nav-link" id="nav-resources-tab" data-toggle="tab" href="#nav-resources" role="tab" aria-controls="nav-resources" aria-selected="false">Resources</a>
+        <a class="nav-item nav-link" id="nav-advanced-tab" data-toggle="tab" href="#nav-advanced" role="tab" aria-controls="nav-advanced" aria-selected="false">Advanced</a>
+    </div>
+</nav>
+<div class="tab-content" id="nav-tabContent">
+    <div class="tab-pane fade show active" id="nav-details" role="tabpanel" aria-labelledby="nav-details-tab"></div>
+    <div class="tab-pane fade" id="nav-url" role="tabpanel" aria-labelledby="nav-url-tab">
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="pills-redirect-tab" data-toggle="pill" href="#pills-redirect" role="tab" aria-controls="pills-redirect" aria-selected="true">Redirect URLs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="pills-logout-tab" data-toggle="pill" href="#pills-logout" role="tab" aria-controls="pills-logout" aria-selected="false">Logout URLs</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-redirect" role="tabpanel" aria-labelledby="pills-redirect-tab">...</div>
+            <div class="tab-pane fade" id="pills-logout" role="tabpanel" aria-labelledby="pills-logout-tab">...</div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="nav-resources" role="tabpanel" aria-labelledby="nav-resources-tab">
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="pills-identity-rsrc-tab" data-toggle="pill" href="#pills-identity-rsrc" role="tab" aria-controls="pills-identity-rsrc" aria-selected="true">Identity resources</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="pills-protected-rsrc-tab" data-toggle="pill" href="#pills-protected-rsrc" role="tab" aria-controls="pills-protected-rsrc" aria-selected="false">Protected resources</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-identity-rsrc" role="tabpanel" aria-labelledby="pills-identity-rsrc-tab">...</div>
+            <div class="tab-pane fade" id="pills-protected-rsrc" role="tabpanel" aria-labelledby="pills-protected-rsrc-tab">...</div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="nav-advanced" role="tabpanel" aria-labelledby="nav-advanced-tab">
+        <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="pills-secret-tab" data-toggle="pill" href="#pills-secret" role="tab" aria-controls="pills-secret" aria-selected="false">Client secret</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="pills-token-tab" data-toggle="pill" href="#pills-token" role="tab" aria-controls="pills-token" aria-selected="true">Token</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="pills-grant-type-tab" data-toggle="pill" href="#pills-grant-type" role="tab" aria-controls="pills-grant-type" aria-selected="false">Grant types</a>
+            </li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-secret" role="tabpanel" aria-labelledby="pills-secret-tab">...</div>
+            <div class="tab-pane fade" id="pills-token" role="tabpanel" aria-labelledby="pills-token-tab">...</div>
+            <div class="tab-pane fade" id="pills-grant-type" role="tabpanel" aria-labelledby="pills-grant-type-tab">...</div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="client-id" value="@ViewBag.ClientId" />
+
+<script src="~/scripts/views/client/form-edit-client.js?v=@(DateTime.Now.Ticks)"></script>

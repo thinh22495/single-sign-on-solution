@@ -1,0 +1,28 @@
+﻿@{
+    Layout = "../Shared/_LoginLayout.cshtml";
+}
+
+<div class="card-login">
+    <div class="logo-container">
+        <img class="logo-icon" src="~/images/logo_honki.png" />
+        <span class="text-logo">企業の未来を考える会社です。</span>
+    </div>
+
+    <partial name="_ValidationSummary" />
+
+    <div class="row">
+
+        <div class="col-sm-12" style="margin-left:auto;margin-right:auto">
+            <form asp-route="Login">
+                <div class="form-group">
+                    @if (ViewBag.AuthMessage != null)
+                    {
+                        <div>
+                            <p> @ViewBag.AuthMessage</p>
+                        </div>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@using Repositories.Contracts;
+@model ApiScopePaging
+
+<ul class="list-group">
+    @if (Model != null && Model.ListApiScope != null)
+    {
+        foreach (ApiScope item in Model.ListApiScope)
+        {
+            <li class="list-group-item p-0">
+                <div class="d-flex">
+                    <div class="p-2 w-100">@item.Name</div>
+                    <div class="p-2 flex-shrink-1">
+                        <button class="btn btn-sm btn-info" onclick="assignProtectedResource('@item.Name')">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+            </li>
+        }
+    }
+</ul>

@@ -1,0 +1,52 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@using Repositories.Contracts;
+@model ApiScopePaging
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th class="text-center">NAME</th>
+                <th class="text-center">DISPLAY NAME</th>
+                <th class="text-center">DESCRIPTION</th>
+                <th class="text-center">ENABLED</th>
+                <th class="text-center">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.ListApiScope.Count > 0)
+            {
+                foreach (ApiScope item in Model.ListApiScope)
+                {
+                    <tr data-id="@item.Id">
+                        <td>@item.Name</td>
+                        <td>@item.DisplayName</td>
+                        <td>@item.Description</td>
+                        <td>
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="switch-@item.Id" @(item.Enabled ? "checked" : "")>
+                                <label class="custom-control-label" for="switch-@item.Id"></label>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-warning btn-edit">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td class="text-center" colspan="5">Not data found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="d-flex flex-row-reverse">
+    <nav aria-label="navigation" id="pagination">
+    </nav>
+</div>
+<input type="hidden" id="recordsTotal" value="@Model.Total" />
+<script src="~/scripts/views/api-scope/list-api-scopes.js?v=@(DateTime.Now.Ticks)"></script>

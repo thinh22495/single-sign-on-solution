@@ -1,0 +1,86 @@
+﻿@using IdentityServer4.EntityFramework.Entities;
+@model IdentityResource
+
+@if (Model.Id > 0)
+{
+    <form id="form-identity-resource">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Enabled">Enabled</label>
+            <div class="col-9">
+                <div class="custom-control custom-switch mt-2">
+                    <input type="checkbox" class="custom-control-input" id="Enabled" name="Enabled" @(Model.Enabled ? "checked" : "")>
+                    <label class="custom-control-label" for="Enabled"></label>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Name">Name</label>
+            <div class="col-9">
+                <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" />
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="DisplayName">Display Name</label>
+            <div class="col-9">
+                <input type="text" class="form-control" id="DisplayName" name="DisplayName" value="@Model.DisplayName" />
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Description">Description</label>
+            <div class="col-9">
+                <textarea rows="4" class="form-control" id="Description" name="Description">@Model.Description</textarea>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Required">Required</label>
+            <div class="col-9">
+                <div class="custom-control custom-switch mt-2">
+                    <input type="checkbox" class="custom-control-input" id="Required" name="Required" @(Model.Required ? "checked" : "")>
+                    <label class="custom-control-label" for="Required"></label>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="ShowInDiscoveryDocument">Show in discovery document</label>
+            <div class="col-9">
+                <div class="custom-control custom-switch mt-2">
+                    <input type="checkbox" class="custom-control-input" id="ShowInDiscoveryDocument" name="ShowInDiscoveryDocument" @(Model.ShowInDiscoveryDocument ? "checked" : "")>
+                    <label class="custom-control-label" for="ShowInDiscoveryDocument"></label>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Emphasize">Emphasize</label>
+            <div class="col-9">
+                <div class="custom-control custom-switch mt-2">
+                    <input type="checkbox" class="custom-control-input" id="Emphasize" name="Emphasize" @(Model.Emphasize ? "checked" : "")>
+                    <label class="custom-control-label" for="Emphasize"></label>
+                </div>
+            </div>
+        </div>
+    </form>
+}
+else
+{
+    <form id="form-identity-resource">
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Name">Name</label>
+            <div class="col-9">
+                <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" />
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="DisplayName">Display Name</label>
+            <div class="col-9">
+                <input type="text" class="form-control" id="DisplayName" name="DisplayName" value="@Model.DisplayName" />
+            </div>
+        </div>
+        <div class="row form-group">
+            <label class="col-3 col-form-label" for="Description">Description</label>
+            <div class="col-9">
+                <textarea rows="4" class="form-control" id="Description" name="Description">@Model.Description</textarea>
+            </div>
+        </div>
+    </form>
+}

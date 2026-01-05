@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="grants-page">
+    <div class="lead">
+        <h1>Users</h1>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <form class="form-search">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Input name, display name" id="txt-keywords">
+                    <div class="input-group-append d-flex flex-row">
+                        <button class="btn btn-outline-info" type="button" id="btn-search" onclick="loadData()">Search</button>
+                        <button class="btn btn-sm btn-outline-success" id="btn-add" type="button" onclick="detail('')">Add new</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    @*<div class="row">
+        <div class="col-12">
+            <div class="d-flex flex-row-reverse mb-2">
+            </div>
+        </div>
+    </div>*@
+    <div class="row">
+        <div class="col-12">
+            <div id="divDanhSach">
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="modal" tabindex="-1" role="dialog" data-backdrop="static">
+
+</div>
+@section scripts {
+    <script src="~/scripts/views/user/index.js?v=@DateTime.Now.Ticks"></script>
+}

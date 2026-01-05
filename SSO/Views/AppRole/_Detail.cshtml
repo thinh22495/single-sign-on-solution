@@ -1,0 +1,28 @@
+﻿@using Repositories.Contracts;
+@model AspNetRolesResponse
+<div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">@(string.IsNullOrWhiteSpace(Model.Id) ? "Add" : "Edit") Role</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="form-role">
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">Name</label>
+                    <div class="col-10">
+                        <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" />
+                    </div>
+                </div>
+                <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" onclick="save()">Save</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+<script src="~/scripts/views/role/detail.js?v=@DateTime.Now.Ticks"></script>

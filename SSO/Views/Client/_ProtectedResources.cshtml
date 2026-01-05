@@ -1,0 +1,40 @@
+﻿<div class="row">
+    <div class="col-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h5>Available</h5>
+                <form id="form-search-pr-available">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">Search</span>
+                        </div>
+                        <input type="text" class="form-control" id="kw-pr-available">
+                    </div>
+                </form>
+            </div>
+            <div class="card-body" id="pr-available" style="height: 50vh; overflow:auto;">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h5>Assigned</h5>
+                <form id="form-search-pr-assigned">
+                    <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">Search</span>
+                        </div>
+                        <input type="text" class="form-control" id="kw-pr-assigned">
+                    </div>
+                </form>
+            </div>
+            <div class="card-body" id="pr-assigned" style="height: 50vh; overflow: auto;">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/scripts/views/client/protected-resources.js?v=@(DateTime.Now.Ticks)"></script>

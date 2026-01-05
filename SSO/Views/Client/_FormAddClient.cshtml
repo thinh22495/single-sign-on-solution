@@ -1,0 +1,108 @@
+﻿@using Models.Entities;
+@model AppClient
+
+<form id="form-client">
+    <div class="row form-group">
+        <div class="col-12">
+            <h6>CLIENT TYPE</h6>
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-12">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType1" value="1" checked>
+                <label class="form-check-label" for="GrantType1">Single Page App</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType2" value="2">
+                <label class="form-check-label" for="GrantType2">Web App</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType3" value="3">
+                <label class="form-check-label" for="GrantType3">Native (Mobile App)</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType4" value="4">
+                <label class="form-check-label" for="GrantType4">Single Page App (Legacy)</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType5" value="5">
+                <label class="form-check-label" for="GrantType5">Machine</label>
+            </div>
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-12">
+            <h6>CLIENT DETAILS</h6>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client ID</label>
+        <div class="col-9">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" id="ClientId" name="ClientId" />
+                <div class="input-group-append">
+                    <button class="btn btn-outline-info" type="button" id="btn-gen-id">Generate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client Name</label>
+        <div class="col-9">
+            <input type="text" class="form-control" id="ClientName" name="ClientName" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="Description">Description</label>
+        <div class="col-9">
+            <textarea rows="4" class="form-control" id="Description" name="Description">@Model.Description</textarea>
+        </div>
+    </div>
+    @*<div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client Secret</label>
+        <div class="col-9">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="" id="ClientSecret" name="ClientSecret">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-info" type="button" id="btn-gen-secret">Generate</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Client URL</label>
+        <div class="col-9">
+            <input type="text" class="form-control" placeholder="" id="ClientUri" name="ClientUri">
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Redirect URL</label>
+        <div class="col-9">
+            <input type="text" class="form-control" placeholder="https://[ip|domain]:[port]/[signin-oidc]" id="RedirectUri" name="RedirectUri">
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Logout URL</label>
+        <div class="col-9">
+            <div class="input-group mb-3">
+                <input type="text" class="form-control" placeholder="https://[ip|domain]:[port]/[signout-callback-oidc]" id="LogoutUri" name="LogoutUri">
+            </div>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Identity resources</label>
+        <div class="col-9">
+            <select class="form-control select2" id="IdentityResources" multiple>
+            </select>
+        </div>
+    </div>
+    <div class="row form-group">
+        <label class="col-3 col-form-label" for="">Protected resources</label>
+        <div class="col-9">
+            <select class="form-control select2" id="ProtectedResources" multiple>
+            </select>
+        </div>
+    </div>
+</form>
+<script src="~/scripts/views/client/form-add-client.js"></script>

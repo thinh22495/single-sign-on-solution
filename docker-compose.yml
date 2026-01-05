@@ -1,0 +1,31 @@
+version: '3.4'
+services:
+  sso:
+    container_name: ${PROJECT_NAME}
+    build:
+      context: .
+      dockerfile: "./SSO/Dockerfile"
+      args:
+        IMAGE_TAG: ${IMAGE_TAG:-1.0.0}
+    restart: always
+    image: ${PROJECT_NAME}:${IMAGE_TAG}
+    ports:
+      - "8002:80"
+    environment:
+      - IMAGE_TAG=${IMAGE_TAG:-1.0.0}
+      - PROJECT_NAME=${PROJECT_NAME}
+
+  sso_api:
+    container_name: ${PROJECT_NAME_API}
+    build:
+      context: .
+      dockerfile: "./SSOApi/Dockerfile"
+      args:
+        IMAGE_TAG: ${IMAGE_TAG:-1.0.0}
+    restart: always
+    image: ${PROJECT_NAME_API}:${IMAGE_TAG}
+    ports:
+      - "8001:80"
+    environment:
+      - IMAGE_TAG=${IMAGE_TAG:-1.0.0}
+      - PROJECT_NAME_API=${PROJECT_NAME_API}

@@ -1,0 +1,59 @@
+﻿@using Repositories.Contracts;
+@model AspNetUsersResponse
+<div class="modal-dialog modal-xl" role="document">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">@(string.IsNullOrWhiteSpace(Model.Id) ? "Add" : "Edit") User</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="form-user">
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">User name</label>
+                    <div class="col-10">
+                        <input type="text" class="form-control" id="UserName" name="UserName" value="@Model.UserName" />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">Name</label>
+                    <div class="col-10">
+                        <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">PhoneNumber</label>
+                    <div class="col-10">
+                        <input type="text" class="form-control" id="PhoneNumber" name="PhoneNumber" value="@Model.PhoneNumber" />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">Email Adress</label>
+                    <div class="col-10">
+                        <input type="email" class="form-control" id="Email" name="Email" value="@Model.Email" />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">Password</label>
+                    <div class="col-10">
+                        <input type="password" class="form-control" id="PasswordHash" name="PasswordHash" value="" />
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-2 col-form-label" for="">Password Confirm</label>
+                    <div class="col-10">
+                        <input type="password" class="form-control" id="PasswordConfirm" name="PasswordConfirm" value="" />
+                    </div>
+                </div>
+                <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" onclick="save()">Save</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+<script src="~/scripts/views/user/detail.js?v=@DateTime.Now.Ticks"></script>

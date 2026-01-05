@@ -1,0 +1,52 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@using Repositories.Contracts;
+@model ClientPaging
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th class="text-center">CLIENT ID</th>
+                <th class="text-center">CLIENT NAME</th>
+                <th class="text-center">DESCRIPTION</th>
+                <th class="text-center">ENABLED</th>
+                <th class="text-center">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.ListClient.Count > 0)
+            {
+                foreach (Client item in Model.ListClient)
+                {
+                    <tr data-id="@item.Id">
+                        <td>@item.ClientId</td>
+                        <td>@item.ClientName</td>
+                        <td>@item.Description</td>
+                        <td>
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="switch-@item.Id" @(item.Enabled ? "checked" : "")>
+                                <label class="custom-control-label" for="switch-@item.Id"></label>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-warning btn-edit">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger btn-delete">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td class="text-center" colspan="5">Not data found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="d-flex flex-row-reverse">
+    <nav aria-label="navigation" id="pagination">
+    </nav>
+</div>
+<input type="hidden" id="recordsTotal" value="@Model.recordsTotal" />
+<script src="~/scripts/views/client/list-clients.js?v=@(DateTime.Now.Ticks)"></script>

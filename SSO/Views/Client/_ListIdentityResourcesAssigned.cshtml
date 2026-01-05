@@ -1,0 +1,22 @@
+﻿@using IdentityServer4.EntityFramework.Entities
+@using Repositories.Contracts;
+@model ClientPaging
+
+<ul class="list-group">
+    @if (Model != null && Model.ListScope != null)
+    {
+        foreach (ClientScope item in Model.ListScope)
+        {
+            <li class="list-group-item p-0">
+                <div class="d-flex justify-content-start">
+                    <div class="p-2">
+                        <button class="btn btn-sm btn-info" onclick="unassignIdentityResource(@item.Id)">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                    </div>
+                    <div class="p-2 w-100">@item.Scope</div>
+                </div>
+            </li>
+        }
+    }
+</ul>

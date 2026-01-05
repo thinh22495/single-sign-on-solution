@@ -1,0 +1,155 @@
+﻿@{
+    Layout = "../Shared/_LoginLayout.cshtml";
+}
+@using SSO.Models
+@model LoginViewModel
+
+@section style{
+    <style>
+        .field-icon {
+            float: right;
+            margin-left: -18px;
+            position: relative;
+            z-index: 99;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .field-icon span {
+                color: #909399;
+            }
+
+        .border-radius-25 {
+            border-radius: 0.25rem !important;
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+        }
+
+        .fa-eye:before {
+            margin-right: 4px;
+        }
+
+        .fa-eye-slash:before {
+            margin-right: 4px;
+        }
+
+        ::-ms-reveal {
+            display: none;
+        }
+    </style>
+}
+
+<div class="card-login">
+    <div class="logo-container">
+        <img class="logo-icon" src="~/images/logo_honki.png" />
+        <span class="text-logo">企業の未来を考える会社です。</span>
+        <p class="logo">ログイン</p>
+    </div>
+
+    <partial name="_ValidationSummary" />
+
+    <div class="row">
+
+        @if (Model.EnableLocalLogin)
+        {
+            <div class="col-sm-12" style="margin-left:auto;margin-right:auto">
+                <form asp-route="Login">
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="basic-addon1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M4.243 4.757a3.757 3.757 0 1 1 5.851 3.119 6.006 6.006 0 0 1 3.9 5.339.75.75 0 0 1-.715.784H2.721a.75.75 0 0 1-.714-.784 6.006 6.006 0 0 1 3.9-5.34 3.753 3.753 0 0 1-1.664-3.118Z"></path></svg>
+                                </span>
+                            </div>
+                            <input class="form-control border-right" placeholder="ユーザー名 or メールアドレス" asp-for="Username" autofocus>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="basic-addon1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path d="M5.5 4v2h7A1.5 1.5 0 0 1 14 7.5v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-6A1.5 1.5 0 0 1 3.499 6H4V4a4 4 0 0 1 7.371-2.154.75.75 0 0 1-1.264.808A2.5 2.5 0 0 0 5.5 4Zm-2 3.5v6h9v-6h-9Z"></path></svg>
+                                </span>
+                            </div>
+                            <input type="password" class="form-control border-radius-25" placeholder="パスワード" id="input-pass" asp-for="Password" autocomplete="off">
+                            <div class="field-icon">
+                                <span toggle="#password-field" class="fa fa-fw fa-eye  toggle-password"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <hr />
+                    @if (Model.AllowRememberLogin)
+                    {
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input class="form-check-input" asp-for="RememberLogin">
+                                <label class="form-check-label" asp-for="RememberLogin">
+                                    ログインしたままにする
+                                </label>
+                            </div>
+                        </div>
+                    }
+                    <button class="btn btn-primary btn-login" name="button" value="login">ログインする </button>
+                    <a href="@Url.Action("ForgotPassword", "Account")" class="forgot-pass">パスワードを忘れた場合はこちら</a>
+                </form>
+            </div>
+        }
+
+        @if (Model.VisibleExternalProviders.Any())
+        {
+            <div class="col-sm-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>External Account</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-inline">
+                            @foreach (var provider in Model.VisibleExternalProviders)
+                            {
+                                <li class="list-inline-item">
+                                    <a class="btn btn-secondary"
+                               asp-controller="External"
+                               asp-action="Challenge"
+                               asp-route-scheme="@provider.AuthenticationScheme"
+                               asp-route-returnUrl="@Model.ReturnUrl">
+                                        @provider.DisplayName
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.EnableLocalLogin && !Model.VisibleExternalProviders.Any())
+        {
+            <div class="alert alert-warning">
+                <strong>Invalid login request</strong>
+                There are no login schemes configured for this request.
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        document.querySelectorAll(".toggle-password").forEach(function (toggleBtn) {
+            toggleBtn.addEventListener("click", function () {
+                this.classList.toggle("fa-eye");
+                this.classList.toggle("fa-eye-slash");
+
+                var input = document.getElementById("input-pass");
+                if (input.getAttribute("type") === "password") {
+                    input.setAttribute("type", "text");
+                } else {
+                    input.setAttribute("type", "password");
+                }
+            });
+        });
+    </script>
+}

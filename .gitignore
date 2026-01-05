@@ -1,0 +1,14 @@
+bin
+obj
+.vs
+node_modules
+dist
+/SSO/.config
+/SSO/.vs
+/SSO/bin
+/SSO/obj
+/SSOApi/obj
+/SSOApi/.config
+/SSOApi/bin
+/Utilities/obj
+/Utilities/bin

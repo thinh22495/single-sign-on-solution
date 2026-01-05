@@ -1,0 +1,53 @@
+﻿@using IdentityServer4.Extensions
+
+@{
+    string name = null;
+    if (!true.Equals(ViewData["signed-out"]))
+    {
+        name = Context.User?.GetDisplayName();
+    }
+}
+
+<div class="nav-page">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <a href="~/" class="navbar-brand">
+            <img src="~/icon.png" class="icon-banner">
+            IdentityServer4
+        </a>
+
+        @if (!string.IsNullOrWhiteSpace(name))
+        {
+            <ul class="navbar-nav d-flex flex-row mr-auto">
+                <li class="nav-item dropdown mr-2">
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">@name <b class="caret"></b></a>
+
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" asp-action="Logout" asp-controller="Account">Logout</a>
+                    </div>
+                </li>
+                @if (Context.User != null)
+                {
+                    <li class="nav-item mr-2">
+                        <a href="/users" class="nav-link">Users</a>
+                    </li>
+                    <li class="nav-item mr-2">
+                        <a href="/roles" class="nav-link">Roles</a>
+                    </li>
+                    <li class="nav-item mr-2">
+                        <a href="/clients" class="nav-link">Clients</a>
+                    </li>
+                    <li class="nav-item dropdown mr-2">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Resources <b class="caret"></b></a>
+
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="/identity-resource">Identity resources</a>
+                            <a class="dropdown-item" href="/api-resource">Api resources</a>
+                            <a class="dropdown-item" href="/api-scope">Api scopes</a>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+    </nav>
+</div>

@@ -1,0 +1,36 @@
+﻿@using SSO.Utils
+@using IdentityServer4.EntityFramework.Entities
+@model List<ClientGrantType>
+
+<form id="form-grant-type">
+    <div class="row form-group">
+        <div class="col-12">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType1" value="1" @(Extensions.GetIndexGrantTypes(Model) == 1 ? "checked" : "")>
+                <label class="form-check-label" for="GrantType1">Single Page App</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType2" value="2" @(Extensions.GetIndexGrantTypes(Model) == 2 ? "checked" : "")>
+                <label class="form-check-label" for="GrantType2">Web App</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType3" value="3" @(Extensions.GetIndexGrantTypes(Model) == 3 ? "checked" : "")>
+                <label class="form-check-label" for="GrantType3">Native (Mobile App)</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType4" value="4" @(Extensions.GetIndexGrantTypes(Model) == 4 ? "checked" : "")>
+                <label class="form-check-label" for="GrantType4">Single Page App (Legacy)</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="GrantType" id="GrantType5" value="5" @(Extensions.GetIndexGrantTypes(Model) == 5 ? "checked" : "")>
+                <label class="form-check-label" for="GrantType5">Machine</label>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="row form-group">
+    <div class="col-12">
+        <button class="btn btn-sm btn-outline-info" onclick="saveGrantType()">Save</button>
+    </div>
+</div>
+<script src="~/scripts/views/client/grant-types.js"></script>

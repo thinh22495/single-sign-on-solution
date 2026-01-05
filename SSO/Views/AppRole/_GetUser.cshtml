@@ -1,0 +1,33 @@
+﻿@using Repositories.Contracts;
+@model AspNetUserRolesPagingResponse
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th class="text-center" style="width: 50px"></th>
+                <th class="text-center">USER NAME</th>
+                <th class="text-center">NAME</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                foreach (AspNetUserRolesResponse itemUser in Model.Data)
+                {
+                    <tr>
+                        <td class="text-center">
+                            <input type="checkbox" class="chkUser" id="@itemUser.UserId" onchange="chkUserChange(this)" />
+                        </td>
+                        <td>@itemUser.UserName</td>
+                        <td>@itemUser.Name</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+<div class="d-flex flex-row-reverse">
+    <nav aria-label="navigation" id="pagination-user">
+    </nav>
+</div>
+<input type="hidden" id="recordsTotalUser" value="@Model.recordsTotal" />
+<script src="~/scripts/views/role/getuser.js?v=@(DateTime.Now.Ticks)"></script>
